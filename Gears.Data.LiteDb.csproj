@@ -3,6 +3,8 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <Description>LiteDB provider for Gears.Framework: an embedded document database with file storage.</Description>
+    <PackageTags>gears;data;litedb;embedded;nosql</PackageTags>
     <Company>Ternary Technology, LLC</Company>
     <ApplicationIcon>gears.ico</ApplicationIcon>
     <PackageIcon>gears.png</PackageIcon>
@@ -20,7 +22,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Core\Gears.Data.Core.csproj" />
+    <ProjectReference Include="..\..\Gears.Framework\Gears.Framework.csproj" />
   </ItemGroup>
   <ItemGroup>
     <None Update="gears.png;LICENSE;README.md" Pack="true" PackagePath="\" />

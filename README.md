@@ -1,6 +1,6 @@
 # Gears.Data.LiteDb
 
-LiteDB provider for Gears.Data, built on [LiteDB](https://www.litedb.org/) (not Entity Framework Core).
+LiteDB provider for Gears.Framework, built on [LiteDB](https://www.litedb.org/) (not Entity Framework Core).
 
 LiteDB is document based, so this provider implements `IDatabaseSource` directly rather than going through EF Core. Record types are mapped through LiteDB's `BsonMapper`, and queries go through a hand-rolled LINQ provider that pushes `Where`, `OrderBy`, `Select`, `Skip`, `Take`, `Count`, `Any`, `First` and `Single` down to LiteDB and falls back to LINQ-to-Objects for anything else (e.g. `ThenBy`).
 
@@ -11,7 +11,7 @@ Derive a data source and a provider for your record interface:
 ```csharp
 public class CustomerDb : LiteDbDataSource<CustomerDb, ICustomerRecord>
 {
-    public CustomerDb(LiteDbOptions options, DatabaseSettings settings, ILogger<CustomerDb> logger)
+    public CustomerDb(LiteDbOptions options, DatabaseSettings settings, ILogger logger)
         : base(options, settings, logger) { }
 }
 
@@ -57,9 +57,9 @@ The engine timeout comes from `ExecutionTimeout`, and bulk inserts use `MaxBatch
 
 The file is opened in LiteDB's shared mode unless the connection string sets `Connection=`, because each provider call opens its own data source. `Fetch` throws `RecordNotFoundException` for a missing key, like the other providers. File storage uses LiteDB's own storage: `UpdateFile` with `replaceExisting` swaps the content under the same record, and without it stores a new record.
 
-## Part of Gears.Data
+## Part of Gears.Framework
 
-This library is one piece of [Gears.Data](https://github.com/TernaryTech-io/Gears.Data), a framework that simplifies working with data from multiple sources (files, databases and APIs) behind one CRUD-style API (`Fetch`, `Insert`, `Update`, `Upsert`, `Delete`, `AsQueryable`) with attribute-driven auto-configuration.
+This library is one piece of [Gears.Framework](https://github.com/TernaryTech-io/Gears.Framework), a framework that simplifies working with data from multiple sources (files, databases and APIs) behind one CRUD-style API (`Fetch`, `Insert`, `Update`, `Upsert`, `Delete`, `AsQueryable`) with attribute-driven auto-configuration.
 
 ## Existing collections
 
@@ -77,8 +77,8 @@ A collection another application owns is read and written through `ExternalRecor
 - Each record interface registered keeps its own settings, so a LiteDB data source and a LiteDB
   external data source in one app open their own files.
 
-Targets `net9.0` and `net10.0`. Early and actively evolving; APIs may change.
+Targets `net10.0`. Early and actively evolving; APIs may change.
 
 ## License
 
-See [LICENSE](LICENSE).
+See [LICENSE](https://github.com/TernaryTech-io/Gears.Data.LiteDb/blob/main/LICENSE).
